@@ -1,0 +1,98 @@
+[
+  {
+    "SID": "ETH-04",
+    "target": [],
+    "description": "Thread-Safety Flaw in the c-kzg Go Binding",
+    "details": "The c-kzg Go binding uses package-level globals (`settings` and `loaded`) that are read and written without any synchronization primitives. Concurrent calls to `LoadTrustedSetup`/verify/`FreeTrustedSetup` can theoretically cause C function calls with half-initialized `settings`, double initialization, and use-after-free. In practice, standard usage loads the setup once from a single goroutine at startup, making real-world triggering unlikely. This is a formal Go memory model violation, not a remotely exploitable vulnerability.",
+    "severity": "Low",
+    "verification_status": "verified",
+    "classification": "Operational Risk",
+    "cvss_score": 3.4,
+    "cvss_vector": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:L/A:L",
+    "likelihood": "Low",
+    "affected_axes": [
+      "Verifiability"
+    ]
+  },
+  {
+    "SID": "ETH-05",
+    "target": [],
+    "description": "Reconstruction Reliant on Half the Column Holders",
+    "details": "PeerDAS reconstructs the full data matrix only when a node obtains at least 50 percent of the columns, that is 64 of the 128. An honest node is required to custody only `CUSTODY_REQUIREMENT` custody groups, which maps to a small fraction of the columns, so an ordinary node cannot reconstruct on its own. Reconstruction and the ability to re-serve missing columns therefore rest on super-full nodes that custody all 128 columns, or on enough peers collectively holding 64 distinct columns. This is an operational dependence on well-provisioned nodes rather than a code defect.",
+    "severity": "Medium",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "ETH-06",
+    "target": [],
+    "description": "Per-Column Subnet Eclipse",
+    "details": "PeerDAS distributes columns across 128 gossip subnets, and a minimum-custody node subscribes to only the subnets for the custody groups it holds. For any single column, such a node may have only a small number of honest peers serving it. An adversary that occupies enough of a node's peer slots on a specific column subnet can withhold that column from the node, producing a targeted per-column eclipse. The precise peer-count and timing conditions for a reliable eclipse are an open research question.",
+    "severity": "Medium",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "ETH-03",
+    "target": [],
+    "description": "Incorrect Timeout in the Range RPC Handler",
+    "details": "The `DataColumnsByRoot` handler uses `ttfbTimeout` (time-to-first-byte, 5 seconds) as its context timeout. The equivalent `DataColumnsByRange` handler correctly uses `respTimeout` (full response completion, 10 seconds). For large responses, the context expires at 5 seconds, causing premature response truncation and triggering peer retries that slightly amplify network load. This is a correctness/consistency defect, likely a copy-paste error, rather than a security vulnerability.",
+    "severity": "Low",
+    "verification_status": "verified",
+    "classification": "Operational Risk",
+    "cvss_score": 3.7,
+    "cvss_vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+    "likelihood": "Low",
+    "affected_axes": [
+      "Retrievability"
+    ]
+  },
+  {
+    "SID": "ETH-08",
+    "target": [],
+    "description": "Builder/Relay Publishing Concentration",
+    "details": "Under proposer-builder separation, a small set of external builders and relays produces the large majority of Ethereum blocks. For a block carrying many blobs, the timely publication of every column sidecar is part of the path that the builder and relay control. The data availability of externally built blocks therefore leans on a concentrated set of well-resourced market participants, which is a structural property of how blocks are produced rather than a defect in the PeerDAS logic.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "ETH-09",
+    "target": [],
+    "description": "Rising Node Resource Floor",
+    "details": "Fusaka introduces Blob Parameter Only forks, configuration-only forks that raise the maximum number of blobs per block without a code fork. The mainnet schedule raises the maximum to 15 blobs at the first step and 21 at the second. As the blob count grows, the bandwidth and compute required to custody columns, gossip sidecars, and reconstruct data rises with it, lifting the practical floor for participating as a validator or full node. This gradual increase in the cost of participation is a decentralization-relevant trend rather than an exploitable defect.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "ETH-07",
+    "target": [],
+    "description": "Unverifiable Self-Reported Custody Count",
+    "details": "Each PeerDAS node advertises its custody group count through the `cgc` field in its ENR. Peers may reject a node that advertises fewer than `CUSTODY_REQUIREMENT` groups, but nothing in the protocol proves that a node actually stores and serves the columns it claims. A node can advertise a high custody count, including the super-full value, while holding far fewer columns. The network's picture of how custody is distributed therefore rests on self-reported values that cannot be checked.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "ETH-10",
+    "target": [],
+    "description": "One-Dimensional Erasure Coding",
+    "details": "PeerDAS extends each blob with a one-dimensional erasure code at an extension factor of two, taking the data from 64 to 128 cells per row, organized into 128 columns. This is a deliberate design choice for the deployed protocol. Two-dimensional coding, which would change the sampling and reconstruction guarantees, is not part of the shipped specification. The single-dimension scheme is the documented basis for PeerDAS reconstruction and sampling, and it sets the Retrievability and Verifiability design baseline for Ethereum.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "ETH-11",
+    "target": [],
+    "description": "Custody-Dependent Fork Choice",
+    "details": "In the deployed PeerDAS design, the fork-choice availability check verifies the column sidecars a node has retrieved for its own custody and confirms their KZG proofs. It does not invoke a probabilistic peer-sampling routine, and there is no separate peer-sampling specification gating consensus. A node's decision that a block's data is available therefore rests on its custody set and KZG verification rather than on the kind of randomized sampling the name data availability sampling implies. This is the documented basis of the verifiability baseline for Ethereum.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "ETH-12",
+    "target": [],
+    "description": "EIP-7918 Blob Fee Floor",
+    "details": "EIP-7918 introduces a reserve price that couples the blob base fee to execution gas cost. When the cost of an equivalent amount of execution gas exceeds the blob fee for the same data, the excess blob gas is updated without subtracting the target, which keeps the blob base fee from staying arbitrarily low relative to execution. This repricing shapes the long-run cost dynamics of posting data to Ethereum and sets the Cost Efficiency design baseline for the Ethereum data availability path.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  }
+]

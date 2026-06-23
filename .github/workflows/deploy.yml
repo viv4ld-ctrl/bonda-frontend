@@ -1,0 +1,29 @@
+name: deploy
+
+# Trigger on merge to main + manual trigger from the GH Actions UI.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Prevent two deploys from this repo overlapping. (BE+FE simultaneous merges
+# are still possible across repos — handled by flock inside deploy.sh.)
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: ssh + run deploy.sh
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEPLOY_HOST }}
+          username: ${{ secrets.DEPLOY_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          port: 22
+          script_stop: true
+          command_timeout: 10m
+          script: bash /home/viv4ld/deploy.sh

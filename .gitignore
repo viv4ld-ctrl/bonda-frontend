@@ -1,0 +1,39 @@
+# Next.js
+.next/
+.next-dev-backup/
+out/
+build/
+
+# Dependencies
+# Bare form (no trailing slash) so a node_modules *symlink* is also ignored —
+# the git-worktree build setup symlinks node_modules, and "node_modules/"
+# matches dirs only, which let the symlink leak into a commit once.
+node_modules
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Env
+.env
+.env.*
+!.env.example
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Deploy
+.vercel
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+
+# visual companion mockups
+.superpowers/
+
+# local agent artifacts
+.claude/

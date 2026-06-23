@@ -1,0 +1,443 @@
+{
+  "welcome": {
+    "eyebrow": "New here?",
+    "headline": "Compare four Data Availability layers on the same five axes.",
+    "intro": "A DA layer is where a rollup publishes its transaction data. If it stalls or data disappears, rollup users may lose the ability to exit. BONDA scores each layer on five axes (decentralization, verifiability, liveness, scalability, retrievability) so each layer's trade-offs are visible at a glance.",
+    "purpose": "The pentagon is the verdict. The other tabs are the evidence behind it.",
+    "readingHeading": "How to read this",
+    "readingShape": "Pentagon size and symmetry = overall safety. Any axis that pulls inward is that layer's weak spot.",
+    "readingStars": "Star colour is the risk band. Green ★★★ = low, yellow ★★ = moderate, red ★ = high.",
+    "readingEmpty": "If an axis looks faded or reads “Partial”, one of its sub-properties has no documented basis yet. We score only what we can cite. The live operational signals are always on each DA's Activity and Trust tabs.",
+    "daHeading": "The four DAs we track",
+    "tabsHeading": "Each DA's Detail page has four tabs",
+    "tabsSummary": "Summary: BONDA's 5-axis verdict. This is the default tab.",
+    "tabsActivity": "Activity: live operations across throughput, retrieval, and settlement timing.",
+    "tabsTrust": "Trust: measured security across decentralization, verification, and retrievability evidence (KZG integrity, operator signing × retrieval).",
+    "tabsThreat": "Threat: a catalogue of structural security findings (4-tier classification, CVSS 3.1).",
+    "cta": "Enter dashboard",
+    "skip": "Don't show again"
+  },
+  "da": {
+    "ethereum": "Ethereum DA: L1 blob space introduced by EIP-4844. Retained for ~18 days, then pruned.",
+    "eigenda": "EigenDA: restaking-secured DA on EigenLayer. Operator quorums hold the data shards.",
+    "celestia": "Celestia: a modular L1 built purely for DA, using Data Availability Sampling.",
+    "avail": "Avail: a DA-focused chain spun out of Polygon Labs, using KZG commitments and light-client verification."
+  },
+  "nav": {
+    "intro": "Intro",
+    "guide": "Guide",
+    "lang": "Language",
+    "developer": "Developer",
+    "developerAria": "Developer surfaces",
+    "explorerLabel": "Explorer",
+    "explorerHint": "Raw per-DA fact tables",
+    "statusLabel": "Status",
+    "statusHint": "Collector health · oncall"
+  },
+  "mode": {
+    "label": "View",
+    "easy": "Easy",
+    "pro": "Pro",
+    "hint": "Easy mode hides developer-only details (threat IDs, deductions)."
+  },
+  "shell": {
+    "tabReality": "Reality",
+    "tabLiveness": "Liveness",
+    "tabSafety": "Safety",
+    "tabThreat": "Threat",
+    "tabHint": "Summary = BONDA’s verdict · Activity & Trust are the evidence · Threat is the model",
+    "tabsAria": "DA detail sections",
+    "tabSummary": "Summary",
+    "tabActivity": "Activity",
+    "tabTrust": "Trust",
+    "tabDocs": "DA Docs"
+  },
+  "dock": {
+    "switchDa": "Switch DA",
+    "openSwitcher": "Open DA switcher",
+    "collapse": "Collapse",
+    "collapseAria": "Collapse dock",
+    "compareAll": "Overview",
+    "compareAllAria": "Overview of all DAs side by side",
+    "dockAria": "Switch DA"
+  },
+  "overview": {
+    "eyebrow": "DA Reliability Observatory",
+    "headline": "Data availability",
+    "lede": "One board, four DA layers. Compare safety, liveness, and real-world reliability at a glance.",
+    "dataAsOf": "data as of",
+    "donutTvsTitle": "TVS by DA layer",
+    "donutTvsSubtitle": "Total Value Secured",
+    "donutTvsTotal": "total TVS",
+    "donutL2Title": "L2 Adoption",
+    "donutL2Subtitle": "Projects per DA",
+    "donutL2Total": "L2 projects",
+    "honestNoteHeadline": "{names} aren't scored on the 5 axes yet.",
+    "honestNoteBody": "Their axis→threat mappings and thresholds don't exist in {file}, so their pentagons stay hatched grey. Showing a colour would be misleading. The live signals they already emit (retrieval, DAS sampling, block production) are on each DA's detail page.",
+    "degradedBanner": "⚠ {names} degraded"
+  },
+  "reality": {
+    "breakdownTitle": "5-axis breakdown",
+    "breakdownSub": "click an axis for the basis and threats",
+    "whyThisMatters": "Why this matters",
+    "shapeHint": "Tap any axis: pentagon or list →",
+    "archTitle": "How {name} works",
+    "selectHint": "Select an axis on the left (or a pentagon corner) to see its score basis, what's at stake, and the breakdown.",
+    "backToOverview": "Overview",
+    "ifFailsLabel": "If this fails, users lose",
+    "scoredLink": "How this rating is scored",
+    "opRisks": "{n, plural, one {# operational risk} other {# operational risks}}",
+    "opRiskDoc": "Details on GitBook",
+    "shapeTitle": "Safety shape",
+    "shapeAwaiting": "awaiting axis definition",
+    "notMeasuredHeadline": "The 5 axes aren't defined for {name} yet",
+    "notMeasuredBody": "{name} isn't scored on the 5 axes yet. The live drilldown and scoring path that Ethereum and EigenDA use haven't been wired for {name} (Phase 3). A 0 would be misleading, so BONDA shows nothing. The live signals {name} already emits are surfaced below, mapped to the axis each will eventually feed.",
+    "notMeasuredPillPending": "◷ Pending methodology PR",
+    "notMeasuredPillLive": "Live signals exist · scoring does not",
+    "liveSignalsTitle": "Available live signals",
+    "liveSignalsSub": "measured today · not yet scored",
+    "signalLabelFallback": "signal"
+  },
+  "legend": {
+    "aria": "Risk legend",
+    "low": "Low",
+    "moderate": "Moderate",
+    "high": "High"
+  },
+  "band": {
+    "strong": "Strong",
+    "moderate": "Moderate",
+    "limited": "Limited",
+    "weak": "Weak",
+    "partial": "Partial",
+    "tip": {
+      "strong": "Strong: sub-properties score high across the board",
+      "moderate": "Moderate: a mix of strong and weaker sub-properties",
+      "limited": "Limited: most sub-properties score low",
+      "weak": "Weak: sub-properties score very low",
+      "partial": "Partial: one sub-property is N/A and excluded, so the band is the average of the rest"
+    }
+  },
+  "liveness": {
+    "signalsTitle": "Liveness signals",
+    "signalsSub": "is the network producing and posting data, evidence behind the score",
+    "metricsHeading": "Live metrics (24h)",
+    "postedLabel": "Blobs posted (24h)",
+    "incidentsLabel": "Active incidents",
+    "noSummaryHint": "no summary",
+    "criticalHint": "{n} critical",
+    "extrasTitle": "DA-specific signals",
+    "extrasSub": "{name} · the labeled slot for bespoke metrics (Q10)",
+    "extrasFallback": "DA-specific panels for {name} are not yet available."
+  },
+  "safety": {
+    "signalsTitle": "Safety signals",
+    "signalsSub": "is posted data retrievable and intact, evidence behind the score",
+    "metricsHeading": "Live metrics (24h)",
+    "retrievalLabel": "Retrieval rate (24h)",
+    "attemptsHint": "{n} attempts",
+    "integrityLabel": "KZG integrity (24h)",
+    "integrityNotTracked": "not tracked",
+    "checksHint": "{n} checks",
+    "drillTitle": "Safety drill-down",
+    "drillSub": "per-DA detail"
+  },
+  "threat": {
+    "modelTitle": "Threat model (CVSS 3.1)",
+    "modelSub": "structural risk feeding the 0.4× threat term",
+    "fallback": "Threat catalog for {name} isn’t mapped to the 5 axes yet. Axis→SID mapping is in progress.",
+    "scenarioCount": "{n} scenarios",
+    "scenarioFiltered": "{shown} of {total} · filtered",
+    "asideHint": "Select a scenario card to highlight its node in the DFD and read the details here.",
+    "tierVuln": "A concrete code/config flaw with a demonstrated exploit path. Patchable, and the only category that carries a CVSS score and a 5-axis deduction.",
+    "tierOprisk": "Not a bug. An operational/deployment condition (single point of failure, no redundancy, etc.) that degrades service. Rated qualitatively High/Med/Low.",
+    "tierGovobs": "Control/trust concentrated enough that a privileged party could harm the whole system. Unrated (no score).",
+    "tierDesign": "A documented design/spec property that bounds what the protocol can structurally guarantee. Unrated (no score).",
+    "docLoading": "Loading the GitBook doc…",
+    "docFallback": "Couldn't load the GitBook doc. Showing local data instead.",
+    "detailNotice": "This panel shows only <b>Summary</b> and <b>Impact</b>. For <b>Description</b> (full analysis), <b>Proof of Concept</b> (reproduction), <b>CVSS 3.1</b> (score & vector), and <b>Recommendation</b> (mitigation), see <link>GitBook ↗</link>."
+  },
+  "axis": {
+    "basis": "Basis",
+    "threats": "Threats",
+    "noStructuralThreats": "No structural threats mapped to this axis.",
+    "topThreat": "Top threat {sid} · deduction {deduction}.",
+    "ifFails": "If this fails: {text}",
+    "starsAria": "{n} of {max} stars"
+  },
+  "radar": {
+    "ariaEmpty": "Pentagon radar, not yet measured",
+    "ariaFilled": "5-axis pentagon radar",
+    "notMeasuredFull": "Not yet measured",
+    "notMeasuredShort": "not measured"
+  },
+  "card": {
+    "openAria": "Open {name} detail",
+    "open": "Open",
+    "notYetScored": "not yet scored",
+    "moreL2sAria": "{n} more L2s",
+    "explorerTitle": "{name}: open explorer ↗",
+    "explorerAria": "{name} explorer",
+    "maxLabel": "Max",
+    "feeLabel": "Fee",
+    "throughputUnitGbh": "GB/h",
+    "maxNote": "Protocol maximum capacity (theoretical ceiling), not measured 24h demand.",
+    "feeNote": "How data posting is priced on this layer.",
+    "feeEthereum": "blob gas (pay-per-blob)",
+    "feeEigenda": "on-demand + reserved",
+    "feeCelestia": "pay-per-byte gas",
+    "feeAvail": "pay-per-byte (length fee)"
+  },
+  "cluster": {
+    "label": "L2 customers",
+    "moreHeader": "{n} more L2s · click to open explorer ↗",
+    "moreAria": "{n} more L2s"
+  },
+  "error": {
+    "eyebrow": "Application error",
+    "headline": "Something went wrong",
+    "body": "The page will retry automatically. If you keep seeing this, refresh.",
+    "retry": "Retry"
+  },
+  "explorer": {
+    "eyebrow": "Explorer · developer view",
+    "headline": "Source-native facts, per DA",
+    "lede": "Raw per-DA event tables: the actual columns each layer exposes upstream, outside the unified Observatory abstraction. Use this to dig into individual rows behind the Liveness / Safety panels."
+  },
+  "status": {
+    "eyebrow": "Status",
+    "headline": "System health · collector pipeline",
+    "body": "Source DB heartbeat, collector cycle success, per-stream row counts, materialised-view refresh timestamps. Oncall / debug surface. Auto-refreshes every 15 seconds.",
+    "recentBySourceBucket": "Recent activity per (source, bucket), 7d window"
+  },
+  "threatScope": {
+    "protocol": "DA core",
+    "chain": "Chain",
+    "bridge": "Bridge",
+    "rollup": "Rollup"
+  },
+  "threatInvariant": {
+    "consensus_liveness": "Consensus liveness",
+    "consensus_safety": "Consensus safety",
+    "signing_liveness": "Signing liveness",
+    "data_recoverability": "Data recoverability"
+  },
+  "threatMeta": {
+    "ethereumFulu": "4-tier · CVSS 3.1 · PeerDAS Fulu · {n} threats"
+  },
+  "liveSignal": {
+    "celestiaCartel": "Top 1/3 cartel size now"
+  },
+  "realityFallback": {
+    "loading": "Loading data…"
+  },
+  "networkCommon": {
+    "noneShort": "—",
+    "noneItems": "none",
+    "itemsCount": "{n} items",
+    "recentCount": "{n} recent",
+    "topByActivity": "Top {n} by activity",
+    "topNCount": "Top {n}",
+    "validatorsCount": "{n} validators",
+    "peopleCount": "{n} people",
+    "noneSlotBlobTxs": "none (no blob TX on this slot)",
+    "bondedSetTotal": "Bonded set · {n} total",
+    "monitoringNodeStatus": "Monitoring node status",
+    "allColumns": "All columns",
+    "noActivity24h": "No activity in the last 24h",
+    "noSamplingAttempt": "No sampling attempts on this block",
+    "noNamespaceObservation": "No namespace observations on this block",
+    "drilldownTitle": "Per-DA network drilldown",
+    "drilldownLede": "Block-explorer-style curated views. Click through blocks · namespaces · rollups · operators · with hourly trends + cross-DA search. Raw facts at"
+  },
+  "networkAvail": {
+    "lede": "24h blocks / app_id traffic / DA sampling. Raw at",
+    "throughputDist": "Throughput · app distribution",
+    "latestBlocks": "Latest {n} · height {height}",
+    "topApps": "Top {n} by activity"
+  },
+  "networkCelestia": {
+    "lede": "24h blocks / namespace traffic / DA sampling. Raw at",
+    "throughputDist": "Throughput · sampling distribution",
+    "latestBlocks": "Latest {n} · height {height}",
+    "topNamespaces": "Top {n} by activity"
+  },
+  "networkEigenda": {
+    "lede": "Blob status pipeline · quorum stake · operator activity. Raw at",
+    "totalBlobs": "{n} blobs total",
+    "blobTrends": "Blob · relay · signing trends",
+    "quorumsTitle": "{n} quorums · HHI colour for concentration",
+    "latestBlobs": "Latest {n}",
+    "recentEjections": "{n} recent",
+    "statusSnapshotMissing": "Status snapshot not collected (stake data only)",
+    "recentStakeSnapshots": "Last {n} snapshots"
+  },
+  "networkEthereum": {
+    "lede": "EIP-4844 blob traffic + rollup attribution + gas economics. Raw at",
+    "blobTrends": "Blob traffic trend",
+    "topRollups": "Top {n} by last 7200 blocks",
+    "recentHourly": "Recent 24h hourly",
+    "latestSlots": "{n} slots",
+    "recentBlobTxs": "{n} recent blob TXs"
+  },
+  "ethDaSecurity": {
+    "heroLede": "Liveness and safety of the blob-DA lane guaranteed by Ethereum consensus.",
+    "heroLedeBottom": "Can rollups safely use EIP-4844 blobs?",
+    "livenessQuestion": "Can rollups post blobs right now?",
+    "safetyQuestion": "Will posted data stay safely finalised?"
+  },
+  "info": {
+    "ethRollupReady": "Can the rollup post blobs right now? Composite read of blob production, fee-market pressure, sidecar propagation, and inclusion latency.",
+    "ethBlobUtilization": "Blob utilization vs the EIP-4844 target. Sustained over-target → base fee rises via EIP-1559 → rollup inclusion cost climbs.",
+    "ethBlobUtilizationNote": "Sustained over-target → base fee climbs → rollup inclusion cost ↑. Hitting the cap rejects further blobs.",
+    "ethBaseFee": "EIP-4844 blob base fee (gwei). Hover for ETH equivalent.",
+    "ethBaseFeeNote": "fee = min_fee × exp(...). When excess is near 0, fee ≈ 1 wei (the floor).",
+    "ethSidecar": "Polling latency from beacon node fetching blob sidecars. Must arrive within the 4s attestation deadline.",
+    "ethSidecarNote": "p95 > deadline = some validators attest without the blob → inclusion reliability ↓.",
+    "ethBlobLane": "Hourly blob production, base fee, sidecar latency. Sharp shifts signal congestion or incidents.",
+    "ethGossip": "Blob-sidecar gossip-network propagation. Deadline misses are an early sidecar-polling signal.",
+    "ethGossipOver": "Share of gossip blobs arriving after the attestation deadline.",
+    "ethGossipNote": "Gossip delay → sidecar arrival delay → attestation miss risk.",
+    "ethGossipP50": "Median gossip blob arrival latency.",
+    "ethGossipP95": "p95 gossip blob arrival latency. Check the margin vs deadline.",
+    "ethInclusionProbe": "End-to-end self-probe pipeline: broadcast → chain inclusion. Measures mempool congestion + relay health.",
+    "ethSubmit": "Blob-tx broadcast time. Warn when p95 > 60s.",
+    "ethSubmitNote": "submit = broadcast → mempool accept. Warn when p95 > 60s.",
+    "ethInclusion": "Time to chain inclusion. Measures mempool → block-inclusion latency.",
+    "ethInclusionNote": "inclusion = on-chain confirmation latency. submit + inclusion = full E2E.",
+    "ethPendingFailed": "Pending (unconfirmed) or failed counts. failed > 0 suggests mempool congestion or relay outage.",
+    "ethPendingFailedNote": "failed > 0 = mempool reject or nonce collision. pending pileup = network lag.",
+    "ethSafetyOverview": "Will posted data finalise safely? Casper FFG finality, reorg depth, KZG integrity, retention window, all rolled up here.",
+    "ethFinality": "Ethereum's PoS finality pipeline: HEAD → JUSTIFIED → FINALIZED. A gap > 2 epochs (768s) flags possible chain-wide finality trouble.",
+    "ethFinalityElapsed": "Time since the last finality update. Healthy cadence = 384s (2 epochs).",
+    "ethFinalityNote": "Finality gap > 768s suggests a chain-wide finality stall.",
+    "ethSyncDistance": "Slots the beacon node still has to catch up to chain head. 0 = fully synced.",
+    "ethPeerCount": "Peers the beacon node is connected to. Low count = potential network isolation.",
+    "ethReorg": "Chain reorganisations can drop already-included blobs, which directly affects rollups.",
+    "ethReorg30d": "Total reorg events in the last 30 days.",
+    "ethReorg30dNote": "Deep reorgs = blobs can drop from the chain before finality.",
+    "ethReorgMaxDepth": "Max reorg depth in the last 30 days. depth 1 = normal (proposer timing). depth ≥ 2 = network instability.",
+    "ethReorgMaxDepthNote": "depth 1 = proposer-timing race. depth ≥ 2 = network partition or MEV.",
+    "ethReorgBlobs": "Blobs impacted by reorgs. If a blob drops, the rollup must resubmit.",
+    "ethKzg": "KZG commitment verification rate. verified_false > 0 = data forgery or transport error.",
+    "ethKzgNote": "KZG = polynomial commitment scheme. verified_false means data ≠ commitment.",
+    "ethProbeE2e": "End-to-end self-retrieve test of blobs we posted ourselves. Measured DA availability.",
+    "ethProbeE2eNote": "submit → retrieve → data-match, full pipeline verification.",
+    "ethSurvival": "Per-age-bucket blob retrieval success + p95 latency. Sharp p95 rise = retention-cliff warning.",
+    "ethCrossDaQuorum": "Ethereum DA has no separate quorum. It inherits the Consensus threshold directly. 1:1 mapping into EigenDA spec vocabulary.",
+    "ethCrossSidecar": "Time from block production to blob sidecar arrival. Must arrive within {ms}ms deadline.",
+    "ethCrossColumn": "LH mesh column arrival time − slot_start. Compared against the {ms}ms deadline.",
+    "ethCrossReorg": "When chain_reorg fires, we record depth × affected blob count. depth ≥ 2 = network instability.",
+    "ethCrossNoReorg": "No reorg events. Stable over the observed window.",
+    "ethLivenessInclusion": "Inclusion throughput. Hitting the cap ({cap}) = fee-market pressure = rollup liveness drop.",
+    "ethLivenessFinalityGap": "head_slot − finalized_slot. Healthy ≤ 64 slots (2 epochs). > 128 slots (4 epochs) = finality stalling = liveness violation.",
+    "ethLivenessExcess": "excess_blob_gas (primary). Base fee ≈ exp(excess / {fraction}) wei. Sustained climb = rollup inclusion cost ↑ = liveness pressure.",
+    "ethLivenessProbe": "Time from broadcasting our own blob TX to inclusion. Indicates mempool / relay health.",
+    "ethSafetyAgeBucket": "Retrieval rate by age bucket. Spec retention = {days}d. Anything below 100% before the 18d mark = safety incident.",
+    "ethSafetyP95": "p95 retrieval latency by age bucket. A bulging p99 is a leading indicator before the 18d cliff.",
+    "ethSafetyProbe": "End-to-end self-retrieve. Knowing both ends gives the strongest safety evidence we can produce.",
+    "ethSafetyKofN": "Retrieve the same blob from {n} independent CL providers ({sources}). K = providers that returned it. K={n} = strongest, K=0 = network-wide loss.",
+    "ethSafetyKzgPanel": "Recompute the blob's commitment via ckzg and compare against the header commitment. False = payload tampered. Healthy mainnet = 100%.",
+    "validatorConcentration": "Validator-stake concentration (Nakamoto, top-10 share).",
+    "consensusAssumption": "Consensus mechanism and safety assumptions.",
+    "daGuarantee": "How data availability is guaranteed.",
+    "validatorStatusMix": "Validator state distribution (bonded / jailed / unbonding).",
+    "validatorUptime": "Per-validator signing uptime (last 10K blocks).",
+    "blobRetrievalByAge": "Blob retrieval success by age bucket.",
+    "blobRetrievalByAgeEigenda": "Blob retrieval success by age bucket (~17d retention).",
+    "dasSampling": "Light-client random-sample availability check (DAS).",
+    "quorumHHI": "Per-quorum stake concentration (HHI).",
+    "operatorStakeFormula": "s",
+    "relayLatency": "Per-relay GetBlob() latency distribution.",
+    "topOperatorConcentration": "Top-operator stake concentration (Nakamoto coefficient).",
+    "availLightClient": "How well the light client tracks chain head (lag, RPC success).",
+    "availLightClientFooter": "Tracks how well the light client follows the network head. Sustained lag growth or RPC success < {pct}% means LC ↔ network routing / RPC health needs attention.",
+    "availCurrentLag": "Current lag",
+    "availBabe": "Does BABE produce a new block every slot? Spec ≈ 20s/block ⇒ 180 blocks/h. Sustained < 80% uptime = validator down risk.",
+    "availBlockTimeFooter": "{n} consecutive block intervals. min … / max …. avg > {warn}s = BABE slot-miss risk.",
+    "availValidatorPanel": "Current session validator block-authoring distribution.",
+    "availValidatorFooter": "Current session block-authoring + top-10 concentration.",
+    "availSessionEvents": "Recent 7d slash / offline / chill events."
+  },
+  "summaryUnavailable": {
+    "panel": "Source summary not collected.",
+    "availPanel": "Observatory summary empty. Source DB not connected or first cycle pending. The page structure stays visible."
+  },
+  "devThreats": {
+    "shapeArrayOrThreats": "threat.json must be an array or { threats: [...] } shape.",
+    "missingSid": "Each entry needs a string SID (original threat.json schema).",
+    "jsonParseFailed": "JSON parse failed: {err}",
+    "cantIdentifyDa": "Can't identify the DA from the path.",
+    "confirmOverwrite": "Overwrite lib/data/{da}-threats.json with the current {n} threats. Continue?",
+    "saveFailed": "Save failed: {err}",
+    "savedRefreshing": "Saved: {path} ({n} threats). Reloading.",
+    "saveError": "Save error: {err}",
+    "saveTitle": "Save directly to lib/data/{da}-threats.json (dev only)",
+    "unsavedBanner": "edited · {n} threats (unsaved, use Save to file or Export)",
+    "cvssMustBeNumber": "CVSS score must be a number (or empty to remove).",
+    "sidPinned": "(SID fixed · save then keep via Export)",
+    "numberOrBlank": "number or blank"
+  },
+  "thread": {
+    "peripheral": "Peripheral (no core-invariant impact)"
+  },
+  "explorerDa": {
+    "factsLede": "Each fact exposes upstream columns as-is. Click for pagination + time filter on the raw rows."
+  },
+  "triptych": {
+    "liveMeasurementTbd": "live measurement TBD, query in Explorer",
+    "specEmpty": "No spec topics seeded. Add an entry to {table} to surface them here."
+  },
+  "axes": {
+    "decentralization": {
+      "label": "Decentralization",
+      "ask": "Is the DA layer decentralized enough to resist capture?",
+      "ifFails": "A small colluding group can censor data, capture governance, or push through upgrades on its own."
+    },
+    "verifiability": {
+      "label": "Verifiability",
+      "ask": "Can users independently confirm the data is intact?",
+      "ifFails": "Users have to take availability claims on trust, and data that was never published can still be confirmed."
+    },
+    "liveness": {
+      "label": "Liveness",
+      "ask": "Do blob transactions land in blocks on time?",
+      "ifFails": "The service stops accepting or serving data, so rollups stall and user transactions wait."
+    },
+    "cost": {
+      "label": "Scalability",
+      "ask": "Does it deliver the throughput, unit cost, and latency rollups need?",
+      "ifFails": "The layer cannot keep up with rollup demand, so posting slows, unit costs climb, and confirmations lag."
+    },
+    "retrievability": {
+      "label": "Retrievability",
+      "ask": "Can blob data be reliably retrieved before it expires?",
+      "ifFails": "Rollups cannot get their data back, so state derivation and fraud proofs stop working."
+    }
+  },
+  "metric": {
+    "evidence": "Evidence",
+    "method": "Method",
+    "notMeasured": "Not measured",
+    "coverage": "{pct}% coverage",
+    "ours": "BONDA",
+    "network": "network",
+    "mixed": "mixed",
+    "asOf": "as of {time}",
+    "showEvidence": "Evidence",
+    "hideEvidence": "Hide"
+  },
+  "activity": {
+    "signalsTitle": "Activity signals",
+    "signalsSub": "is the network producing and posting data, live operational evidence",
+    "extrasTitle": "DA-specific activity",
+    "extrasSub": "{name} · throughput, retrieval, settlement",
+    "extrasFallback": "No live activity signals for {name} yet."
+  },
+  "trust": {
+    "signalsTitle": "Trust signals",
+    "signalsSub": "is posted data retrievable and verifiable, measured trust evidence",
+    "drillTitle": "Trust drill-down",
+    "drillSub": "decentralization · verification · participation"
+  }
+}

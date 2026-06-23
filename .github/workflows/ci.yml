@@ -1,0 +1,34 @@
+name: frontend-ci
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Build
+        env:
+          # Dummy URL — build is server-side dynamic so no fetch happens at build time.
+          # Runtime points at the real backend via the deploy env.
+          NEXT_PUBLIC_BACKEND_URL: http://localhost:8000
+        run: npm run build

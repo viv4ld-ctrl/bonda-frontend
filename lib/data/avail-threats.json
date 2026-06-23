@@ -1,0 +1,68 @@
+[
+  {
+    "SID": "AVL-04",
+    "target": [],
+    "description": "Single-Relayer Bridge Dependence",
+    "details": "The VectorX bridge contract submits Avail block header commitments to Ethereum through a single relayer. If this relayer goes offline for any reason, the entire bridge halts because no fallback address is authorized and the contract has no mechanism to detect or recover from relayer failure.",
+    "severity": "High",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "AVL-05",
+    "target": [],
+    "description": "Instant VectorX Upgrades",
+    "details": "VectorX uses the UUPS proxy pattern and can be upgraded instantly by the Governance Multisig with no timelock delay. Unlike the Avail Bridge which enforces a 24-hour delay before upgrades take effect, VectorX upgrades execute immediately, giving the community no window to detect and respond to a malicious upgrade.",
+    "severity": "Medium",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "AVL-06",
+    "target": [],
+    "description": "Deployer EOA Holding the Admin Role",
+    "details": "The deployer EOA still holds DEFAULT_ADMIN_ROLE on the VectorX bridge contract. Because this role controls all other roles, the deployer can grant itself upgrade authority and replace the entire contract implementation in just two transactions, bypassing all governance protections. The root cause is that the revocation code in the deployment script was commented out and never executed.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "AVL-07",
+    "target": [],
+    "description": "SP1VerifierGateway Multisig",
+    "details": "The SP1VerifierGateway contract controls which ZK verifier validates proofs on Avail's bridge. It is owned by a 2-of-3 multisig where one signer also holds a position in the Governance Multisig, reducing the effective independence of the signing set. Compromising just two keys would allow replacing the verifier with a malicious contract that accepts false proofs.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "AVL-09",
+    "target": [],
+    "description": "Unbounded Token Minting via Upgrade",
+    "details": "The AVAIL token contract is immutable with no admin, but its minting authority resides in the Bridge proxy contract which can be upgraded. Two upgrade paths exist with different protection levels: the Bridge enforces a 24-hour timelock, while VectorX can be upgraded immediately. A malicious upgrade through either path could enable unlimited token minting.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "AVL-10",
+    "target": [],
+    "description": "Low Validator Utilization",
+    "details": "Avail's mainnet runs only 105 validators out of a maximum 1,200 slots, utilizing less than 9% of available capacity. While the NPoS Phragmen election produces remarkably even stake distribution across validators, the small active set means fewer independent operators need to be compromised for a consensus attack.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "AVL-11",
+    "target": [],
+    "description": "Slashing That Has Never Been Triggered",
+    "details": "Avail's NPoS consensus includes complete slashing infrastructure in its runtime with 67 slash-related functions, but zero slashing events have occurred across 688 eras of operation. Validators face no real financial punishment for misbehavior despite slashing existing as a theoretical deterrent, weakening the economic security model that NPoS depends on.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "AVL-12",
+    "target": [],
+    "description": "Incomplete Block Reconstruction",
+    "details": "Avail's Data Availability Sampling achieves high confidence at 99.84%, but the block reconstruction protocol that would allow reassembling complete blocks from sampled fragments is still under development. Until reconstruction is ready, data recoverability depends on approximately 40 full node peers rather than the DAS mechanism itself.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  }
+]

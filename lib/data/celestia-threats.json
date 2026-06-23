@@ -1,0 +1,69 @@
+[
+  {
+    "SID": "CEL-05",
+    "target": [],
+    "description": "Blockspace Monopolization",
+    "details": "Celestia's block structure allows a single PayForBlobs (PFB) transaction to occupy up to 8 MiB (`MaxTxSize`), while the maximum block size is 32 MiB (`BlockMaxBytes`). Only four maximum-size PFB transactions are needed to completely fill a block, enabling low-cost blockspace monopoly that delays legitimate transaction inclusion and rollup finality. The fee market provides a natural defense over time, but the initial entry cost is low enough for short-term congestion attacks.",
+    "severity": "Medium",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "CEL-06",
+    "target": [],
+    "description": "Disabled Peer Blacklisting",
+    "details": "The SHREX peer manager's `EnableBlackListing` flag defaults to `false`, meaning peers that send invalid data are logged but never actually disconnected or blocked. This default undermines the defense assumptions of other threats (CEL-07) that cite peer blacklisting as an existing defense mechanism, acting as a force multiplier for these risks.",
+    "severity": "Medium",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "CEL-07",
+    "target": [],
+    "description": "Selective DAS Disclosure",
+    "details": "A selective disclosure attack exploits Celestia's non-anonymous P2P transport to deceive specific light nodes into believing unavailable data is available. The attacker operates Sybil nodes to dominate a target's peer set via DHT poisoning, then responds to all DAS sample requests with data withheld from the broader network. With 16 samples and 25% data withholding, the per-client deception probability is approximately 1%, but across 400 clients the probability of at least one being deceived is approximately 98.2%.",
+    "severity": "Low",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "CEL-08",
+    "target": [],
+    "description": "KYC Validator Concentration",
+    "details": "Celestia's validator set is highly concentrated: only 8 validators are needed to exceed the one-third voting power threshold, and 6 of these 8 are KYC-regulated financial institutions under US, EU, Swiss, and Hong Kong jurisdictions. A single coordinated judicial action or sanctions designation targeting 6-7 KYC entities could compel sufficient voting power to perform indefinite transaction censorship via the prevote-nil mechanism, with no available on-chain countermeasure.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "CEL-09",
+    "target": [],
+    "description": "Instant SP1Blobstream Upgrades",
+    "details": "SP1Blobstream's on-chain bridge contract assigns all three critical access control roles (GUARDIAN, TIMELOCK, DEFAULT_ADMIN) to a single 4-of-6 Gnosis Safe multisig, enabling instant replacement of proof verification logic without any timelock delay or event emission. The root cause is the `initialize` function passing the same address for both `_timelock` and `_guardian` parameters. If four signers are compromised, the bridge's ZK proof verification can be silently replaced, enabling acceptance of arbitrary fraudulent DA commitments by any dependent L2 rollup.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "CEL-10",
+    "target": [],
+    "description": "Documentation-Implementation Mismatch",
+    "details": "Multiple user-facing documentation surfaces -- including official specifications, developer docs, blog posts, and CIPs -- have been stale for more than five weeks, continuing to promise security properties and parameters that no longer match the actual codebase. The root cause is the absence of any CI gate or process enforcement linking code changes to documentation updates. L2 builders and academic researchers relying on these public surfaces may design systems or publish analyses based on incorrect assumptions.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "CEL-11",
+    "target": [],
+    "description": "DAS-Only Safety Model",
+    "details": "Since the transition to the shwap protocol, Bad Encoding Fraud Proofs (BEFPs) never functioned. PR #4934 formally removed BEFP code as dead code on 2026-04-14, deleting 2,398 lines. The remaining DAS-only model has two compounding weaknesses: light nodes cannot verify data correctness without fraud proofs, and the collective availability guarantee is unrealized because light nodes do not share sampling results with each other. Official documentation continues to describe BEFPs as part of the security model, creating a gap between documented and actual security properties.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "CEL-12",
+    "target": [],
+    "description": "Unbounded ShrEx Response Size",
+    "details": "The ShrEx client reads peer responses using `bytes.Buffer.ReadFrom` without `io.LimitReader`, allowing a malicious peer to stream an arbitrarily large response. Four code-level defects are identified in the client-side read path, the namespace data accumulation loop, the server-side request validation, and the bitswap blockstore stubs. Existing defenses including stream deadlines, peer blacklisting, and peer scoring reduce practical exploitability to near zero.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  }
+]

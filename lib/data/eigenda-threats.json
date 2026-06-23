@@ -1,0 +1,68 @@
+[
+  {
+    "SID": "EDA-04",
+    "target": [],
+    "description": "Single Relay Dependence",
+    "details": "The EigenDA mainnet operates with only a single Relay registered in the `RelayRegistry` contract (`0xD160e6...`), creating a single point of failure for the primary blob read path. The root cause is that `nextRelayKey` equals 1, meaning only relay key 0 is registered, and new relays can only be added by the contract owner via `onlyOwner`. If this single relay goes down, the primary data retrieval path for all clients is immediately disrupted, forcing a fallback to the degraded `GetChunks` validator direct retrieval path.",
+    "severity": "High",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "EDA-06",
+    "target": [],
+    "description": "Inactive Operators That Serve No Chunks",
+    "details": "A 24-hour prober measurement of 79 EigenDA operators revealed that 11 operators (13.9%) are completely dead. These operators return a 0% success rate on chunk retrieval via `GetChunks`, yet continue to sign BLS attestations.\n\nThe root cause is the absence of a slashing mechanism (EDA-11) that would economically penalize non-serving behavior. These operators are free-riding candidates: collecting rewards from BLS attestation signing without fulfilling data availability obligations.\n\nThe current 13.9% non-response rate remains below the Reed-Solomon erasure coding reconstruction threshold of 22%, but further degradation would erode this safety margin.",
+    "severity": "Medium",
+    "verification_status": "verified",
+    "classification": "Operational Risk"
+  },
+  {
+    "SID": "EDA-07",
+    "target": [],
+    "description": "Multisig with Sole Control of Core Contracts",
+    "details": "A single Gnosis Safe multisig (`0x002721...`) with a 3-of-4 threshold and no timelock controls the ownership of eight core EigenDA contracts. All four signers are externally owned accounts (EOAs) with no ENS names or metadata URIs, making on-chain identity verification impossible.\n\nThe root cause is the concentration of all governance authority in a single Safe without privilege separation or execution delay. Compromising any three of the four signer keys would grant total governance control over EigenDA, enabling immediate execution of arbitrary changes with no community response window.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "EDA-08",
+    "target": [],
+    "description": "Ejector Role Abuse",
+    "details": "The `EjectionManager` contract grants a single EOA (`0x864247...`) the power to force-eject operators representing up to 33.33% of a quorum's total stake within any 3-day window. The root cause is that the active ejector is a single private key rather than a multisig, despite the contract owner being the core multisig (`0x002721...`).\n\nIf this key is compromised, an attacker could systematically remove honest operators, manipulating quorum composition to push it below the 55% confirmation threshold and undermine data availability guarantees.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "EDA-09",
+    "target": [],
+    "description": "Operator Stake Concentration",
+    "details": "On-chain stake distribution analysis reveals that a small number of operators control enough stake to exceed both safety (33%) and liveness (45%) thresholds across all three quorums.\n\nIn Quorum 0 (ETH), the top 3 operators hold 39.8% of stake. In Quorum 2 (Custom), AltLayer alone holds 52.6%. The Nakamoto coefficient at the 33% threshold is just 3 for both Q0 and Q1.\n\nIf 3 operators in Q0 or Q1 collude, they can sign invalid data availability certificates that pass on-chain BLS aggregate signature verification.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "EDA-10",
+    "target": [],
+    "description": "Flag That Disables Anchor Verification",
+    "details": "The EigenDA Disperser has a configuration flag `DisableAnchorSignatureVerification` that, when set to `true`, completely bypasses anchor signature verification. While this flag defaults to `false`, a related flag `TolerateMissingAnchorSignature` defaults to `true`, allowing requests that omit anchor signatures to proceed.\n\nThe root cause is the existence of a flag that can disable a critical security control introduced following the Sigma Prime audit. Server configuration access would allow an attacker to silently disable anchor verification with no external indication.",
+    "verification_status": "verified",
+    "classification": "Governance Observation"
+  },
+  {
+    "SID": "EDA-11",
+    "target": [],
+    "description": "Unimplemented Slashing",
+    "details": "EigenDA has no slashing mechanism for dishonest or non-performing operators. A comprehensive search across all EigenDA core contracts found zero slash or freeze functions, zero slash-related events, and the EigenLayer `AllocationManager` returns `getOperatorSetCount=0` for the EigenDA AVS.\n\nThe root cause is that slashing integration with EigenLayer has not been activated. This creates an incentive asymmetry where operators receive rewards but face no economic penalty for free-riding. Operators can sign BLS attestations without storing or serving data chunks, which directly enables the 8 free-rider candidates observed in EDA-06.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  },
+  {
+    "SID": "EDA-12",
+    "target": [],
+    "description": "Absence of Data Availability Sampling",
+    "details": "EigenDA does not implement Data Availability Sampling (DAS), as explicitly stated in its specification (`docs/spec/src/introduction.md:27`). The client retrieval path contains no sampling interface, and on-chain certificate verification checks only BLS aggregate signatures and a 55% stake threshold.\n\nThe root cause is a conscious architectural decision not to adopt DAS, unlike Celestia's namespaced Merkle trees with random sampling or Ethereum PeerDAS's column sampling. Clients cannot independently verify that data was actually made available by operators and must trust that the quorum honestly stored the data they attested to.",
+    "verification_status": "verified",
+    "classification": "Design Note"
+  }
+]
