@@ -208,22 +208,27 @@ export function buildEigendaEvidence(x: EigendaExtras | null, summary: Observato
   // ── Trust ────────────────────────────────────────────────────────────────
   // T1 — decentralization
   const t1: Evidence[] = [];
-  // stake_pct is a per-quorum share, so a coherent concentration view fixes one
-  // quorum (EigenDA's most-populated, typically the ETH quorum) where the shares
-  // sum to ~100% — mixing quorums double-counts operators.
+  // stake_pct is a per-quorum share that sums to ~100% WITHIN each quorum, so we
+  // render one concentration view per security quorum (0 = ETH, 1 = EIGEN) instead
+  // of collapsing to a single one. (The old "most-populated quorum" heuristic
+  // actually picked the EIGEN quorum and hid quorum 0 — restaked ETH, EigenDA's
+  // primary economic security and usually the more concentrated side.) Niche
+  // quorums with too few operators to form a meaningful distribution are skipped.
+  const QUORUM_ASSET: Record<number, string> = { 0: "ETH", 1: "EIGEN" };
   const byQ = new Map<number, typeof tops>();
   for (const o of tops) { const q = num(o.quorum_id) ?? 0; const arr = byQ.get(q) ?? []; arr.push(o); byQ.set(q, arr); }
-  let primaryQ = 0, best = -1;
-  for (const [q, arr] of byQ) if (arr.length > best) { best = arr.length; primaryQ = q; }
-  const qOps = (byQ.get(primaryQ) ?? []).slice().sort((a, b) => (num(b.stake_pct) ?? 0) - (num(a.stake_pct) ?? 0));
-  if (qOps.length) {
+  const stakeQuorums = [...byQ.keys()].filter((q) => (byQ.get(q)?.length ?? 0) >= 10).sort((a, b) => a - b);
+  for (const q of stakeQuorums) {
+    const qOps = (byQ.get(q) ?? []).slice().sort((a, b) => (num(b.stake_pct) ?? 0) - (num(a.stake_pct) ?? 0));
+    if (!qOps.length) continue;
+    const qLabel = QUORUM_ASSET[q] ? `quorum ${q} · ${QUORUM_ASSET[q]}` : `quorum ${q}`;
     const topN = qOps.slice(0, 6);
     const rest = qOps.slice(6).reduce((s, o) => s + (num(o.stake_pct) ?? 0), 0);
     const slices = topN.map((o, i) => ({ label: o.name ?? shortAddr(o.operator_id), value: num(o.stake_pct) ?? 0, color: SLICE[i % SLICE.length] }));
     if (rest > 0.5) slices.push({ label: "others", value: rest, color: COL.subtle });
-    t1.push({ kind: "donut", title: "Stake concentration", note: `quorum ${primaryQ} · top operators' share`, center: `${(num(topN[0]?.stake_pct) ?? 0).toFixed(0)}%`, centerSub: "top operator",
-      help: "Each slice is one operator's share of the stake in this quorum. A big top slice means a single operator could stall liveness on its own. Names come from the EigenDA operator registry, and operators we can't match show a shortened address.", slices });
-    t1.push({ kind: "bars", title: "Top operators by stake", note: `quorum ${primaryQ} · names where known`, unit: "%", max: 100,
+    t1.push({ kind: "donut", title: `Stake concentration · ${qLabel}`, note: "top operators' share", center: `${(num(topN[0]?.stake_pct) ?? 0).toFixed(0)}%`, centerSub: "top operator",
+      help: "Each slice is one operator's share of the stake in this quorum. EigenDA has separate quorums — quorum 0 is restaked ETH (its primary economic security) and quorum 1 is restaked EIGEN — so concentration is shown for each. A big top slice means a single operator could stall liveness on its own. Names come from the EigenDA operator registry, and operators we can't match show a shortened address.", slices });
+    t1.push({ kind: "bars", title: `Top operators by stake · ${qLabel}`, note: "names where known", unit: "%", max: 100,
       bars: topN.map((o) => ({ label: o.name ?? shortAddr(o.operator_id), value: num(o.stake_pct) ?? 0, color: (num(o.stake_pct) ?? 0) > 33 ? COL.red : (num(o.stake_pct) ?? 0) > 15 ? COL.amber : COL.eigenda })) });
   }
   if (nak.length) {
